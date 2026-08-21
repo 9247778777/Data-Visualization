@@ -1,0 +1,145 @@
+# DATA VISUALIZATION INTERNSHIP PROJECT
+
+# Step 1: Install required libraries
+!pip install pandas matplotlib seaborn -q
+
+# Step 2: Import libraries
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Set visualization style
+sns.set_style("whitegrid")
+
+# STEP 3: CREATE DATASET
+data = {
+    "Month": [
+        "January", "February", "March", "April",
+        "May", "June", "July", "August",
+        "September", "October", "November", "December"
+    ],
+
+    "Sales": [
+        12000, 15000, 18000, 14000,
+        22000, 25000, 28000, 24000,
+        30000, 32000, 35000, 40000
+    ],
+
+    "Orders": [
+        120, 145, 160, 130,
+        190, 210, 230, 200,
+        250, 270, 290, 330
+    ]
+}
+
+df = pd.DataFrame(data)
+# Display dataset
+print("Sales Dataset:")
+display(df)
+
+# STEP 4: BASIC DATA ANALYSIS
+print("Dataset Information:")
+print(df.info())
+
+print("\nStatistical Summary:")
+display(df.describe())
+
+# STEP 5: LINE CHART - MONTHLY SALES
+plt.figure(figsize=(12, 6))
+plt.plot(
+    df["Month"],
+    df["Sales"],
+    marker="o",
+    color="blue",
+    linewidth=2
+)
+plt.title("Monthly Sales Trend", fontsize=16)
+plt.xlabel("Month")
+plt.ylabel("Sales ($)")
+plt.xticks(rotation=45)
+plt.grid(True)
+plt.show()
+
+# STEP 6: BAR CHART - SALES BY MONTH
+plt.figure(figsize=(12, 6))
+
+sns.barplot(
+    data=df,
+    x="Month",
+    y="Sales",
+    color="steelblue"
+)
+
+plt.title("Sales by Month", fontsize=16)
+plt.xlabel("Month")
+plt.ylabel("Sales ($)")
+plt.xticks(rotation=45)
+plt.show()
+
+# STEP 7: ORDER ANALYSIS
+plt.figure(figsize=(12, 6))
+sns.barplot(
+    data=df,
+    x="Month",
+    y="Orders",
+    color="orange"
+)
+
+plt.title("Number of Orders by Month", fontsize=16)
+plt.xlabel("Month")
+plt.ylabel("Number of Orders")
+plt.xticks(rotation=45)
+plt.show()
+
+# STEP 8: SALES VS ORDERS
+plt.figure(figsize=(8, 6))
+
+sns.scatterplot(
+    data=df,
+    x="Orders",
+    y="Sales",
+    s=100,
+    color="green"
+)
+plt.title("Relationship Between Orders and Sales", fontsize=16)
+plt.xlabel("Number of Orders")
+plt.ylabel("Sales ($)")
+
+plt.show()
+
+# STEP 9: FIND IMPORTANT INSIGHTS
+highest_sales = df.loc[df["Sales"].idxmax()]
+lowest_sales = df.loc[df["Sales"].idxmin()]
+
+print("DATA INSIGHTS")
+print("=" * 40)
+print(
+    f"Highest Sales: {highest_sales['Month']} "
+    f"(${highest_sales['Sales']:,})"
+)
+print(
+    f"Lowest Sales: {lowest_sales['Month']} "
+    f"(${lowest_sales['Sales']:,})"
+)
+print(f"Total Sales: ${df['Sales'].sum():,}")
+print(f"Total Orders: {df['Orders'].sum():,}")
+print(
+    f"Average Monthly Sales: "
+    f"${df['Sales'].mean():,.2f}"
+)
+
+print(
+    f"Average Monthly Orders: "
+    f"{df['Orders'].mean():.2f}"
+)
+# STEP 10: SAVE DATASET
+df.to_csv("sales_visualization_dataset.csv", index=False)
+print("\nDataset saved as:")
+print("sales_visualization_dataset.csv")
+
+# STEP 11: DOWNLOAD DATASET
+# ============================================
+
+from google.colab import files
+
+files.download("sales_visualization_dataset.csv")
